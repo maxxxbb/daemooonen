@@ -65,7 +65,7 @@ button.q{background:transparent;color:var(--cream);border-color:#a8736a}input,se
 #riv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
 .seat2,#me{background:var(--deep);border:3px solid #6b2a37;border-radius:14px;padding:8px 12px}.seat2.on{border-color:var(--mus)}
 .seat2 header,#me header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}.seat2 h3{font-size:19px;flex:1;overflow-wrap:anywhere}#me h3{font-size:26px}
-.st{font-size:14px}.st b{font:700 26px/1 "Grenze Gotisch",Georgia,serif;color:var(--mus)}
+.cnt{font-size:14px}.cnt b{font:700 26px/1 "Grenze Gotisch",Georgia,serif;color:var(--mus)}
 .track{display:inline-flex;gap:2px;margin:3px 0}.so{width:15px;fill:#5a2733}.so circle{fill:var(--deep)}.so.on{fill:#d5f0e2}.so.on circle{fill:var(--ink)}#me .so{width:20px}
 .S{--k:#f4a79d}.H{--k:#9a78bd}.N{--k:#eba92c}.A{--k:#5fae9f}.X{--k:#7a1a1e}.R{--k:#d8c69a}
 .ms{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.ms i{flex-basis:100%;height:0}
@@ -657,14 +657,14 @@ function draw(){
   push();const fid=document.activeElement?.id,c=cur(),my=!!go&&isLocal(c),hx=$('hand')?.scrollLeft||0;
   if(isLocal(c))view=G.turn;if(view==null)view=Math.max(0,G.players.findIndex(isLocal));
   const me=G.players[view],show=people()===1||view===G.turn&&!G.fresh,n=need(me),open=$('hist')?.open;
-  $('riv').innerHTML=G.players.map((p,i)=>i===view?'':`<section class="seat2 ${i===G.turn?'on':''}"><header><h3>${esc(p.name)}</h3><span class="st"><b>${p.souls}</b> of 10 souls</span></header>${track(p.souls)}<div class="ms">${slots(p)}<i></i>${minis(p)}</div></section>`).join('');
+  $('riv').innerHTML=G.players.map((p,i)=>i===view?'':`<section class="seat2 ${i===G.turn?'on':''}"><header><h3>${esc(p.name)}</h3><span class="cnt"><b>${p.souls}</b> of 10 souls</span></header>${track(p.souls)}<div class="ms">${slots(p)}<i></i>${minis(p)}</div></section>`).join('');
   const topd=G.disc[G.disc.length-1];
   $('piles1').innerHTML=pile('bd',G.deck.length,'Street deck')+pile('dk',G.dd.length,'Demon deck');
   $('piles2').innerHTML=pile('ds',G.disc.length,'Discard',topd!=null?`<div class="dt ${cls(def(topd))}">${artPic(def(topd).n,'mini')}</div>`:'<div class="dt e"></div>');
   if(!$('dice').className)$('dice').innerHTML=G.dice.map(die).join('');$('say').textContent=talk;
   $('act').innerHTML=my?`<button id="roll" data-a="roll" ${G.rolled?'disabled':''}>Roll dice</button><button id="end" data-a="end" ${G.rolled?'':'disabled'}>End turn</button>`:net.wait!=null&&!isLocal(G.players[net.wait])?`<span class="wait">Waiting for ${esc(G.players[net.wait].name)}</span>${net.host&&net.pend?'<button class="q" data-auto>Let the computer choose</button>':''}`:'';
   $('row').innerHTML=[0,1,2,3,4].map(i=>{const u=G.row[i],at=`style="--i:${i}"`;return u==null?`<div class="c gap" ${at}></div>`:cC(u,{st:at,btn:`<button class="peek" id="p${u}" data-m="c${u}" aria-label="Look at ${def(u).n}"></button>`+(my&&canBuy()?`<button class="buy" id="b${u}" data-a="buy" data-u="${u}" ${me.souls<cost(me)?'disabled':''}>Buy for 3</button>`:'')})}).join('');
-  $('me').innerHTML=`<header><h3>${esc(me.name)}</h3><span class="st"><b>${me.souls}</b> of 10 souls</span>${track(me.souls)}<span class="st"><b>${me.demons.length}</b> of 3 demons</span></header>
+  $('me').innerHTML=`<header><h3>${esc(me.name)}</h3><span class="cnt"><b>${me.souls}</b> of 10 souls</span>${track(me.souls)}<span class="cnt"><b>${me.demons.length}</b> of 3 demons</span></header>
 <div class="mine"><div><h4>Your cards</h4><div class="ms big">${minis(me)}</div></div><div><h4>Your demons</h4><div class="ms big dm">${slots(me)}</div></div></div>
 <h4>Demons you can summon ${my&&!G.summoned&&me.hand.length?`<em>${me.crew.length<n?`Needs ${n} cards from the street, you have ${me.crew.length}`:`Costs ${n} cards from the street`}</em>`:''}</h4>${show?`<div class="cards" id="hand">${me.hand.map(d=>cD(d,{btn:my?`<button id="s${d}" data-a="sum" data-d="${d}" ${G.summoned||me.crew.length<n?'disabled':''}>${G.summoned?'One per turn':'Summon'}</button>`:''})).join('')||'<p>None left.</p>'}</div>`:'<p>Hidden until it is your turn.</p>'}
 <details id="hist" ${open?'open':''}><summary>What happened</summary><ol id="log" reversed>${G.log.map(l=>`<li>${esc(l)}</li>`).join('')}</ol></details>`;
