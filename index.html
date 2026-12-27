@@ -41,16 +41,18 @@ button.q{background:transparent;color:var(--cream);border-color:#a8736a}input,se
 #set{padding:clamp(20px,4vw,56px);align-self:center;display:grid;gap:16px}#set h1{font-size:clamp(36px,5.4vw,60px);color:var(--mus)}
 .seat{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:8px}#seats{display:grid;gap:8px}.row{display:flex;flex-wrap:wrap;gap:8px}
 #setup,#lobby,#join{display:grid;gap:16px}#lobby h2,#join h2{font-size:30px;color:var(--mus)}.lk2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#lcode{font-size:24px;letter-spacing:.12em;color:var(--mus)}#lseats{list-style:none;margin:0;padding:0}#lseats li{padding:8px 0;border-bottom:1px solid #7a3340;display:flex;justify-content:space-between;gap:12px}#join label{display:grid;gap:4px;font-weight:700}#jcode{text-transform:uppercase;letter-spacing:.12em}.seat input:disabled{background:#c9b48c;color:#5b4637}#netmsg{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9;background:var(--mus);color:var(--ink);font-weight:700;padding:8px 16px;border-radius:8px}.wait{font-weight:700;color:var(--mus);align-self:center}
-#opts{border:2px solid #7a3340;border-radius:10px;padding:4px 12px 8px;margin:0}#opts legend{font-weight:700;color:var(--mus);padding:0 6px}#opts label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;line-height:1.25;padding:4px 0}#opts input{appearance:auto;flex:none;width:24px;height:24px;min-height:0;margin:0;accent-color:var(--mus)}
+#opts{border:2px solid #7a3340;border-radius:10px;padding:4px 12px 8px;margin:0}#opts legend{font-weight:700;color:var(--mus);padding:0 6px}#opts label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;line-height:1.25;padding:4px 0}#opts input{appearance:auto;flex:none;width:24px;height:24px;min-height:0;margin:0;accent-color:var(--mus)}#opts input[type=number]{appearance:textfield;width:58px;height:44px;text-align:center;font-weight:700;padding:4px}
 @media(max-width:760px){#start{grid-template-columns:minmax(0,1fr)}#poster{height:330px}}
 </style>
 <div id="poster"></div>
 <section id="set"><h1>Dämooonen</h1>
-<p>Fill your street with Sweet kids, Stinky kids and animals. Wake them with the dice, then trade them in for demons. First to 3 demons and 10 souls wins.</p>
+<p>Fill your street with Sweet kids, Stinky kids and animals. Wake them with the dice, then trade them in for demons. First to 3 demons and <span id="goalt">10</span> souls wins.</p>
 <div id="setup"><div id="seats"></div>
 <fieldset id="opts"><legend>Optional rules</legend>
+<label><input type="number" id="ogoal" min="1" max="50" step="1" value="10" inputmode="numeric"><span><b>Souls to win</b>, 1 to 50. The normal game is 10.</span></label>
 <label><input type="checkbox" id="omulti"><span><b>Buy several cards per turn</b> as long as you can pay 3 souls for each.</span></label>
-<label><input type="checkbox" id="owild"><span><b>Demons wake on anyone's roll</b>, not just their owner's.</span></label></fieldset><p id="err" role="alert"></p>
+<label><input type="checkbox" id="owild"><span><b>Demons wake on anyone's roll</b>, not just their owner's.</span></label>
+<label><input type="checkbox" id="omore"><span><b>Summon more than 3 demons.</b> After your third, you draw a new one from the demon deck each time.</span></label></fieldset><p id="err" role="alert"></p>
 <div class="row"><button id="begin">Start the game</button><button id="cont" class="q" hidden>Continue last game</button><button class="q" id="jopen" hidden>Join a friend's game</button><button class="q" data-rules>Rules</button></div></div>
 <div id="lobby" hidden><h2>Invite your friend</h2><p>Send this link. Keep this page open while you play, because the game runs here.</p>
 <div class="lk2"><input id="llink" readonly aria-label="Invitation link"><button id="lcopy">Copy link</button></div><p>Or give them the code <b id="lcode"></b></p><ul id="lseats"></ul>
@@ -66,7 +68,7 @@ button.q{background:transparent;color:var(--cream);border-color:#a8736a}input,se
 .seat2,#me{background:var(--deep);border:3px solid #6b2a37;border-radius:14px;padding:8px 12px}.seat2.on{border-color:var(--mus)}
 .seat2 header,#me header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}.seat2 h3{font-size:19px;flex:1;overflow-wrap:anywhere}#me h3{font-size:26px}
 .cnt{font-size:14px}.cnt b{font:700 26px/1 "Grenze Gotisch",Georgia,serif;color:var(--mus)}
-.track{display:inline-flex;gap:2px;margin:3px 0}.so{width:15px;fill:#5a2733}.so circle{fill:var(--deep)}.so.on{fill:#d5f0e2}.so.on circle{fill:var(--ink)}#me .so{width:20px}
+.track{display:inline-flex;flex-wrap:wrap;gap:2px;margin:3px 0}.so{width:15px;fill:#5a2733}.so circle{fill:var(--deep)}.so.on{fill:#d5f0e2}.so.on circle{fill:var(--ink)}#me .so{width:20px}
 .S{--k:#f4a79d}.H{--k:#9a78bd}.N{--k:#eba92c}.A{--k:#5fae9f}.X{--k:#7a1a1e}.R{--k:#d8c69a}
 .ms{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.ms i{flex-basis:100%;height:0}
 .m,.slot{width:56px;height:56px;border-radius:50%;border:2px solid var(--ink)}.m{position:relative;padding:3px;min-height:0;background:var(--k)}.m span{display:block;height:100%;border-radius:50%;overflow:hidden}.m svg{height:100%}
@@ -134,10 +136,10 @@ dialog::backdrop{background:#1a060cd0}dialog h2{font-size:27px;color:var(--mus);
 <section id="me"></section></div>
 </main>
 <div id="netmsg" role="status" hidden>Connection lost. Trying again…</div><div id="show" role="status" hidden></div><div id="rise" role="status" hidden></div><dialog id="dlg"></dialog>
-<template id="rules"><h2>Rules</h2><div class="tabs" role="tablist"><button role="tab" data-tab="howto" aria-selected="true">How to play</button><button role="tab" data-tab="allcards" aria-selected="false">All cards</button></div><div class="pane" id="howto"><p><b>Goal:</b> have 3 demons in play and 10 souls at the same moment. You win at once, even on someone else's turn.</p>
+<template id="rules"><h2>Rules</h2><div class="tabs" role="tablist"><button role="tab" data-tab="howto" aria-selected="true">How to play</button><button role="tab" data-tab="allcards" aria-selected="false">All cards</button></div><div class="pane" id="howto"><p><b>Goal:</b> have 3 demons in play and <span id="rgoal">10</span> souls at the same moment. You win at once, even on someone else's turn.</p>
 <p style="margin-top:10px"><b>On your turn</b>, once each and in any order:</p><ul><li><b>Roll</b> both dice. You must do this.</li><li id="rbuy"></li><li><b>Summon</b> one demon from your hand by giving up any 3 of your kids and animals.</li></ul>
 <p><b>After any roll</b>, every card in play with that total wakes for its owner, whoever rolled. The roller's cards go first, then clockwise. You choose the order of your own.</p>
-<ul style="margin-top:10px"><li><b>Numbers:</b> Sweet kids wake on 2 to 5, ordinary kids on 6 or 8, animals always on 7, Stinky kids on 9 to 12.</li><li><b>Kids</b> are Sweet, Stinky or neither, and many cards count, wake, steal or send home one kind.</li><li id="rwild"></li><li><b>Cards turned over from the deck</b> are shown to everyone, with what happens to them.</li><li><b>Demons marked ∞</b> work all the time.</li><li>A card you gain during a roll can't wake on that roll.</li><li>When a card says steal a soul, take it from any rival or from the supply.</li><li>If a card says "you may", it's your choice. Otherwise it has to happen.</li><li>A card that leaves the board is replaced at once. An empty deck is reshuffled from the discards.</li><li>Heirlooms can't be stolen or discarded.</li><li>If a rival steals one of your demons, you draw a new one into your hand.</li></ul></div><div class="pane" id="allcards" hidden></div><div class="row"><button data-x>Close</button></div></template>
+<ul style="margin-top:10px"><li><b>Numbers:</b> Sweet kids wake on 2 to 5, ordinary kids on 6 or 8, animals always on 7, Stinky kids on 9 to 12.</li><li><b>Kids</b> are Sweet, Stinky or neither, and many cards count, wake, steal or send home one kind.</li><li id="rwild"></li><li><b>Cards turned over from the deck</b> are shown to everyone, with what happens to them.</li><li><b>Demons marked ∞</b> work all the time.</li><li>A card you gain during a roll can't wake on that roll.</li><li>When a card says steal a soul, take it from any rival or from the supply.</li><li>If a card says "you may", it's your choice. Otherwise it has to happen.</li><li>A card that leaves the board is replaced at once. An empty deck is reshuffled from the discards.</li><li>Heirlooms can't be stolen or discarded.</li><li>If a rival steals one of your demons, you draw a new one into your hand.</li><li id="rmore"><b>More than 3 demons:</b> when you summon your last demon and have at least 3 in play, you draw a new one from the demon deck into your hand. You can summon it on a later turn, and draw again after that, until the demon deck is empty.</li></ul></div><div class="pane" id="allcards" hidden></div><div class="row"><button data-x>Close</button></div></template>
 <script src="config.js"></script>
 <script>
 {
@@ -158,7 +160,8 @@ const isB=(p,u)=>def(u).t==='B'||kid(u)&&has(p,'dolls'),isG=(p,u)=>def(u).t==='G
 const count=(p,f)=>p.crew.filter(f).length;
 const S=n=>n===1?'1 soul':n+' souls';
 const say=t=>{G.log.unshift(t);if(G.log.length>150)G.log.pop();UI.say(t)};
-const check=p=>{if(G.over==null&&p.demons.length>=3&&p.souls>=10)G.over=G.players.indexOf(p)};
+const goalOf=v=>{v=Math.round(+v);return v>=1?Math.min(50,v):10},goal=()=>goalOf(G?.opt?.goal);
+const check=p=>{if(G.over==null&&p.demons.length>=3&&p.souls>=goal())G.over=G.players.indexOf(p)};
 // collect = from the supply; steal = from a rival (never doubled)
 const collect=(p,n,why)=>{if(G.over!=null||n<1)return;const dbl=src&&src.p===p&&src.kid&&cur()===p&&has(p,'twice');if(dbl)n*=2;p.souls+=n;earn(p,'got',n,why);say(`${p.name} collects ${S(n)}${why?` (${why})`:dbl?' (doubled)':''}.`);check(p)};
 const steal=(p,q,n,why)=>{if(G.over!=null)return;if(has(q,'safe'))return say(`The Wax Bishop guards ${q.name}.`);n=Math.min(n,q.souls);if(!n)return;q.souls-=n;p.souls+=n;earn(p,'took',n,why);tally(q,'lost',n);say(`${p.name} steals ${S(n)} from ${q.name} (${why}).`);check(p)};
@@ -277,7 +280,9 @@ const DM=[
 async function arrive(p,d){
   if(DM[d].key==='egg'&&G.dd.length){say(`Madame Static appears for ${p.name} and burns out.`);UI.draw();await UI.rise(p,d);const l=[];while(l.length<3&&G.dd.length)l.push(G.dd.pop());
     const r=l.length>1?await ask(p,'Madame Static: which demon stays?',l.map(x=>({d:x,v:DM[x].v}))):{d:l[0]};G.dd.unshift(...shuf([d,...l.filter(x=>x!==r.d)]));d=r.d}
-  p.demons.push(d);say(`${DM[d].n} rises for ${p.name}.`);check(p);UI.draw();await UI.rise(p,d)}
+  p.demons.push(d);say(`${DM[d].n} rises for ${p.name}.`);check(p);
+  if(G.opt.more&&G.over==null&&p.demons.length>=3&&!p.hand.length&&G.dd.length){p.hand.push(G.dd.pop());say(`${p.name} draws a new demon to summon.`)}
+  UI.draw();await UI.rise(p,d)}
 async function wake(p,u){const s=src;src={p,kid:kid(u)};chain.push(def(u).n);UI.hot('c'+u);say(`${def(u).n}${nth} wakes for ${p.name}.`);UI.draw();await wait(650);await def(u).f(p,u);chain.pop();src=s;UI.draw();await wait(700)}
 const crewPick=(p,n)=>p.ai?Promise.resolve([...p.crew].sort((a,b)=>def(a).v-def(b).v).slice(0,n)):UI.pick(p,`Give up ${n} cards`,p.crew,n,'Summon');
 const stirs=(p,t)=>RL[p.relic].k.includes(t)||p.crew.some(u=>def(u).k===t)||p.demons.some(d=>DM[d].k?.includes(t));
@@ -301,11 +306,12 @@ async function roll(p){let re=false;
       UI.draw();await wait(750)}}
   UI.hot('')}
 function newGame(seats,opt={}){const rel=shuf(RL.map((_,i)=>i)),cards=RC.flatMap((c,i)=>Array(c.q).fill(i));src=null;chain=[];
-  G={cards,deck:shuf(cards.map((_,i)=>i)),disc:[],row:[],dd:shuf(DM.map((_,i)=>i)),log:[],dice:[3,4],over:null,round:1,fresh:true,extra:false,xq:[],opt:{multi:!!opt.multi,wild:!!opt.wild},players:seats.map((s,i)=>({name:s.name,ai:s.ai,remote:!!s.remote,rid:s.rid,souls:5,relic:rel[i],crew:[],demons:[],hand:[]}))};
+  G={cards,deck:shuf(cards.map((_,i)=>i)),disc:[],row:[],dd:shuf(DM.map((_,i)=>i)),log:[],dice:[3,4],over:null,round:1,fresh:true,extra:false,xq:[],opt:{multi:!!opt.multi,wild:!!opt.wild,more:!!opt.more,goal:goalOf(opt.goal)},players:seats.map((s,i)=>({name:s.name,ai:s.ai,remote:!!s.remote,rid:s.rid,souls:5,relic:rel[i],crew:[],demons:[],hand:[]}))};
   G.players.forEach(p=>p.hand=G.dd.splice(0,3));G.turn=G.base=rnd(seats.length);fill()}
 function aiMove(p){const c=cost(p),n=need(p),left=3-p.demons.length,sorted=[...p.hand].sort((a,b)=>DM[b].v-DM[a].v);
-  if(!G.summoned&&left>0&&sorted.length&&p.crew.length>=n&&(p.crew.length>=n+(left===1?0:2)||left===1&&p.souls>=10||left===2&&p.crew.length>n))return{a:'sum',d:sorted[0]};
-  if(canBuy()&&p.souls>=c&&G.row.length&&(left>0?p.crew.length<9:p.crew.length<3&&p.souls<7)){
+  if(!G.summoned&&left>0&&sorted.length&&p.crew.length>=n&&(p.crew.length>=n+(left===1?0:2)||left===1&&p.souls>=goal()||left===2&&p.crew.length>n))return{a:'sum',d:sorted[0]};
+  if(!G.summoned&&G.opt.more&&left<=0&&sorted.length&&p.crew.length>=n+2)return{a:'sum',d:sorted[0]};
+  if(canBuy()&&p.souls>=c&&G.row.length&&(left>0?p.crew.length<9:p.crew.length<(G.opt.more?7:goal()>12?6:3)&&p.souls<goal()-3)){
     const sc=u=>def(u).v-(p.crew.some(w=>def(w).k===def(u).k)&&!animal(u)?.4:0)+(sweet(p,u)?count(p,w=>sweet(p,w))*.25:0)+(def(u).m==='H'?count(p,w=>horrid(p,w))*.25:0)+(animal(u)?count(p,animal)*.2:0);return{a:'buy',u:[...G.row].sort((a,b)=>sc(b)-sc(a))[0]}}
   return{a:G.rolled?'end':'roll'}}
 async function loop(){nth='';
@@ -907,7 +913,7 @@ function join(code,name){hangUp();const old=parse(sessionStorage.getItem(SKEY));
     net.seat=s;guestShow(pub)})}
 const ints=a=>Array.isArray(a)?a.map(Number).filter(Number.isInteger):[];
 function guestShow(pub){const g=pub.g,hand=ints(parse(net.room['hand'+net.seat])).filter(d=>DM[d]);
-  G={...g,cards:ints(g.cards),deck:Array(+g.deck||0),dd:Array(+g.dd||0),row:ints(g.row),disc:ints(g.disc),dice:ints(g.dice),log:(g.log||[]).map(String),opt:g.opt||{},
+  G={...g,cards:ints(g.cards),deck:Array(+g.deck||0),dd:Array(+g.dd||0),row:ints(g.row),disc:ints(g.disc),dice:ints(g.dice),log:(g.log||[]).map(String),opt:{multi:!!g.opt?.multi,wild:!!g.opt?.wild,more:!!g.opt?.more,goal:goalOf(g.opt?.goal)},
     players:g.players.map((p,i)=>({...p,name:String(p.name),souls:+p.souls||0,relic:+p.relic||0,crew:ints(p.crew),demons:ints(p.demons).filter(d=>DM[d]),hand:i===net.seat?hand:Array(+p.hand||0)}))};
   talk=String(pub.talk||'');hot=/^[cdr]\d+$/.test(pub.hot)?pub.hot:'';net.wait=pub.wait==null?null:+pub.wait;view=net.seat;
   if($('game').hidden){$('start').hidden=true;$('game').hidden=false;$('house').textContent=houseText();scrollTo(0,0)}
@@ -929,7 +935,6 @@ function guestAsk(a){const send=v=>{if(net.asking!==a.id)return;net.asking=null;
   if(a.type==='ask'){const o=a.opts.map((x,i)=>({i,label:x.label==null?undefined:String(x.label),who:x.who==null?undefined:String(x.who),u:x.u==null?undefined:+x.u,d:x.d==null?undefined:+x.d}));localUI.ask(p,String(a.title),o,a.skip).then(x=>send(x?x.i:-1))}
   else localUI.pick(p,String(a.title),ints(a.list),+a.n,String(a.verb)).then(send)}
 function tumble(ms){$('dice').className='roll';const t=setInterval(()=>{if($('dice').className)$('dice').innerHTML=[1+rnd(6),1+rnd(6)].map(die).join('')},90);setTimeout(()=>{clearInterval(t);$('dice').className='';if(G)$('dice').innerHTML=G.dice.map(die).join('')},ms)}
-const houseText=()=>{const on=[G.opt.multi&&'buy several',G.opt.wild&&'demons on any roll'].filter(Boolean);return on.length?'House rules: '+on.join(', '):''};
 const people=()=>net.seat!=null?1:G.players.filter(isLocal).length;
 const DEMF=new Proxy({},{get:(_,i)=>demonPic(+i,'full')});
 const mk=m=>m.key==='egg'?['!']:m.k,when=m=>m.key==='egg'?'When summoned':'Always on';
@@ -941,7 +946,11 @@ const cR=(r,o)=>rc('R',RL[r].k,artPic(RL[r].n,'card'),RL[r].n,'Heirloom','Collec
 const mini=(k,id,c,n,art,name)=>`<button class="m ${c} ${hot===k+id?'hot':''} ${owned[k+id]?'got':''}" ${owned[k+id]?`style="--n:${Math.round(owned[k+id]-performance.now())}ms"`:''} id="m${k}${id}" data-m="${k}${id}" aria-label="${name}, ${n}" title="${name}"><span>${art}</span><b>${n}</b></button>`;
 const minis=p=>mini('r',p.relic,'R',RL[p.relic].k.join('·'),artPic(RL[p.relic].n,'mini'),RL[p.relic].n)+p.crew.map(u=>mini('c',u,cls(def(u)),String(def(u).k),artPic(def(u).n,'mini'),def(u).n)).join('');
 const soul=on=>`<svg class="so ${on?'on':''}" viewBox="0 0 20 24"><path d="M3 23Q0 6 10 2Q20 6 17 23L13.500 19L10 23L6.500 19Z"/><circle cx="7.500" cy="10" r="1.700"/><circle cx="12.500" cy="10" r="1.700"/></svg>`;
-const track=n=>`<span class="track" aria-hidden="true">${rep(10,i=>soul(i<n))}</span>`;
+const track=n=>goal()>20?'':`<span class="track" aria-hidden="true">${rep(goal(),i=>soul(i<n))}</span>`;
+// the optional rules, as set on the start screen
+const options=()=>({multi:$('omulti').checked,wild:$('owild').checked,more:$('omore').checked,goal:goalOf($('ogoal').value)});
+const showOptions=o=>{$('omulti').checked=!!o.multi;$('owild').checked=!!o.wild;$('omore').checked=!!o.more;$('ogoal').value=goalOf(o.goal);$('goalt').textContent=goalOf(o.goal)};
+const houseText=()=>{const on=[goal()!==10&&S(goal())+' to win',G.opt.multi&&'buy several',G.opt.wild&&'demons on any roll',G.opt.more&&'more than 3 demons'].filter(Boolean);return on.length?'House rules: '+on.join(', '):''};
 const slots=p=>rep(3,i=>p.demons[i]!=null?mini('d',p.demons[i],'X',mk(DM[p.demons[i]])?.join('·')||'∞',demonPic(p.demons[i],'mini'),DM[p.demons[i]].n):'<span class="slot" aria-hidden="true"></span>')+p.demons.slice(3).map(d=>mini('d',d,'X',mk(DM[d])?.join('·')||'∞',demonPic(d,'mini'),DM[d].n)).join('');
 const die=n=>`<svg viewBox="0 0 60 60" role="img" aria-label="${n}"><rect x="2" y="2" width="56" height="56" rx="11" fill="#f3dfb2" stroke="${I}" stroke-width="4"/>${[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]][n].map(i=>`<circle cx="${16+i%3*14}" cy="${16+(i/3|0)*14}" r="5" fill="#a3231f"/>`).join('')}</svg>`;
 const pile=(c,n,l,top='')=>`<div class="pile ${c}"><div class="bk">${top||`<svg viewBox="0 0 100 100" aria-hidden="true">${rays('#ffffff14',18,50,50,60)}<circle cx="50" cy="50" r="38" fill="none" stroke="#c9ab72" stroke-width="1.500"/><circle cx="50" cy="50" r="42" fill="none" stroke="#c9ab72" stroke-width="3" stroke-dasharray="2 5"/>${c==='dk'?`<path d="M28 60Q24 34 16 24Q36 32 50 32Q64 32 84 24Q76 34 72 60Q62 78 50 78Q38 78 28 60Z" fill="#c9ab72"/><path d="M34 46l12 6-9 4ZM66 46l-12 6 9 4Z" fill="#2a0b14"/><path d="M38 64Q50 70 62 64L58 70H42Z" fill="#2a0b14"/>`:`<path d="M50 22L74 42V74H26V42Z" fill="#c9ab72"/><path d="M44 74V56h12v18ZM33 48h9v9h-9ZM58 48h9v9h-9Z" fill="#2a0b14"/>`}</svg>`}</div><b>${n}</b><span>${l}</span></div>`;
@@ -950,7 +959,7 @@ function draw(){
   if(isLocal(c))view=G.turn;if(view==null)view=Math.max(0,G.players.findIndex(isLocal));
   const me=G.players[view],show=people()===1||view===G.turn&&!G.fresh,n=need(me),open=$('hist')?.open;
   {const t=performance.now(),l={};G.players.forEach((p,i)=>{p.crew.forEach(u=>l['c'+u]=i);p.demons.forEach(d=>l['d'+d]=i)});for(const k in owned)if(t-owned[k]>900||!(k in l))delete owned[k];if(had)for(const k in l)if(had[k]!==l[k])owned[k]=t;had=l}
-  $('riv').innerHTML=G.players.map((p,i)=>i===view?'':`<section class="seat2 ${i===G.turn?'on':''}"><header><h3>${esc(p.name)}</h3><span class="cnt"><b>${p.souls}</b> of 10 souls</span></header>${track(p.souls)}<div class="ms">${slots(p)}<i></i>${minis(p)}</div></section>`).join('');
+  $('riv').innerHTML=G.players.map((p,i)=>i===view?'':`<section class="seat2 ${i===G.turn?'on':''}"><header><h3>${esc(p.name)}</h3><span class="cnt"><b>${p.souls}</b> of ${goal()} souls</span></header>${track(p.souls)}<div class="ms">${slots(p)}<i></i>${minis(p)}</div></section>`).join('');
   const topd=G.disc[G.disc.length-1];
   $('piles1').innerHTML=pile('bd',G.deck.length,'Street deck')+pile('dk',G.dd.length,'Demon deck');
   $('piles2').innerHTML=pile('ds',G.disc.length,'Discard',topd!=null?`<div class="dt ${cls(def(topd))}">${artPic(def(topd).n,'mini')}</div>`:'<div class="dt e"></div>');
@@ -958,7 +967,7 @@ function draw(){
   $('act').innerHTML=my?`<button id="roll" data-a="roll" ${G.rolled?'disabled':''}>Roll dice</button><button id="end" data-a="end" ${G.rolled?'':'disabled'}>End turn</button>`:net.wait!=null&&!isLocal(G.players[net.wait])?`<span class="wait">Waiting for ${esc(G.players[net.wait].name)}</span>${net.host&&net.pend?'<button class="q" data-auto>Let the computer choose</button>':''}`:'';
   const now=performance.now();if(!G.row.every(u=>u in dealt)||Object.keys(dealt).length>G.row.length){const o=dealt;dealt={};G.row.forEach((u,i)=>dealt[u]=o[u]??now+i*70)}
   $('row').innerHTML=[0,1,2,3,4].map(i=>{const u=G.row[i],nw=u!=null&&now-dealt[u]<900,at=`style="--i:${i};--n:${nw?Math.round(dealt[u]-now):0}ms"`;return u==null?`<div class="c gap" ${at}></div>`:cC(u,{st:at,cls:nw?'new':'',btn:`<button class="peek" id="p${u}" data-m="c${u}" aria-label="Look at ${def(u).n}"></button>`+(my&&canBuy()?`<button class="buy" id="b${u}" data-a="buy" data-u="${u}" ${me.souls<cost(me)?'disabled':''}>Buy for 3</button>`:'')})}).join('');
-  $('me').innerHTML=`<header><h3>${esc(me.name)}</h3><span class="cnt"><b>${me.souls}</b> of 10 souls</span>${track(me.souls)}<span class="cnt"><b>${me.demons.length}</b> of 3 demons</span></header>
+  $('me').innerHTML=`<header><h3>${esc(me.name)}</h3><span class="cnt"><b>${me.souls}</b> of ${goal()} souls</span>${track(me.souls)}<span class="cnt"><b>${me.demons.length}</b> ${me.demons.length>3?'demons':'of 3 demons'}</span></header>
 <div class="mine"><div><h4>Your cards</h4><div class="ms big">${minis(me)}</div></div><div><h4>Your demons</h4><div class="ms big dm">${slots(me)}</div></div></div>
 <h4>Demons you can summon ${my&&!G.summoned&&me.hand.length?`<em>${me.crew.length<n?`Needs ${n} cards from the street, you have ${me.crew.length}`:`Costs ${n} cards from the street`}</em>`:''}</h4>${show?`<div class="cards" id="hand">${me.hand.map(d=>cD(d,{btn:my?`<button id="s${d}" data-a="sum" data-d="${d}" ${G.summoned||me.crew.length<n?'disabled':''}>${G.summoned?'One per turn':'Summon'}</button>`:''})).join('')||'<p>None left.</p>'}</div>`:'<p>Hidden until it is your turn.</p>'}
 <details id="hist" ${open?'open':''}><summary>What happened</summary><ol id="log" reversed>${G.log.map(l=>`<li>${esc(l)}</li>`).join('')}</ol></details>`;
@@ -1011,8 +1020,8 @@ move:p=>{keep();return p.remote?remote(p,'move',{},v=>v&&['roll','buy','sum','en
 ask:(p,t,o,skip)=>p.remote?remote(p,'ask',{title:t,skip,opts:o.map(x=>({label:x.label,who:x.who,u:x.u,d:x.d}))},v=>v===-1&&skip?null:o[v]||undefined,()=>best(o.map(x=>({v:0,...x})),skip)):waiting(p,localUI.ask(p,t,o,skip)),
 pick:(p,t,l,n,verb)=>p.remote?remote(p,'pick',{title:t,list:l,n,verb},v=>{if(v===null)return null;const s=[...new Set(ints(v))].filter(x=>l.includes(x));return n&&s.length!==n?undefined:s},()=>[...l].sort((a,b)=>def(a).v-def(b).v).slice(0,n)):waiting(p,localUI.pick(p,t,l,n,verb))};
 function enter(){setTimeout(pace,2500);$('start').hidden=true;$('game').hidden=false;$('rise').hidden=true;scrollTo(0,0);hot='';$('house').textContent=houseText();draw();loop()}
-function run(seats){had=null;dealt={};gen++;go=null;view=null;talk='';net.wait=net.pend=net.rise=net.show=null;if(net.code)put('ask',null);newGame(seats,{multi:$('omulti').checked,wild:$('owild').checked});if(net.code){G.room={code:net.code,lobby:net.lobby}}enter()}
-function resume(s){try{const o=JSON.parse(s);if(!o?.players?.length||o.over!=null)return false;gen++;go=null;view=null;G=o;G.opt??={};G.xq??=G.again?[G.turn]:[];G.base??=G.turn;$('omulti').checked=!!G.opt.multi;$('owild').checked=!!G.opt.wild;if(G.room&&ONLINE){hangUp();net.code=G.room.code;net.lobby=G.room.lobby;net.host=true;listen(hostOn)}else if(G.players.some(p=>p.remote))G.players.forEach(p=>{if(p.remote){p.remote=false;p.ai=true}});talk=`The game goes on. It's ${cur().name}'s turn.`;enter();return true}catch{return false}}
+function run(seats){had=null;dealt={};gen++;go=null;view=null;talk='';net.wait=net.pend=net.rise=net.show=null;if(net.code)put('ask',null);newGame(seats,options());if(net.code){G.room={code:net.code,lobby:net.lobby}}enter()}
+function resume(s){try{const o=JSON.parse(s);if(!o?.players?.length||o.over!=null)return false;gen++;go=null;view=null;G=o;G.opt??={};G.xq??=G.again?[G.turn]:[];G.base??=G.turn;showOptions(G.opt);if(G.room&&ONLINE){hangUp();net.code=G.room.code;net.lobby=G.room.lobby;net.host=true;listen(hostOn)}else if(G.players.some(p=>p.remote))G.players.forEach(p=>{if(p.remote){p.remote=false;p.ai=true}});talk=`The game goes on. It's ${cur().name}'s turn.`;enter();return true}catch{return false}}
 const stored=()=>{if(last)return last;try{return localStorage.getItem(KEY)}catch{return null}};
 function home(){gen++;go=null;$('show').hidden=true;if(net.seat!=null){try{sessionStorage.removeItem(SKEY)}catch{}last=null}hangUp();show('setup');history.replaceState?.(null,'',location.href.split('#')[0]);$('game').hidden=true;$('start').hidden=false;$('cont').hidden=!stored();scrollTo(0,0)}
 const NAMES=['Player 1','Marjorie','Desmond','Mr Pickles','Yvonne'];
@@ -1028,11 +1037,12 @@ const fromHash=()=>{const c=location.hash.slice(1).toUpperCase();if(!ONLINE||!/^
 addEventListener('hashchange',fromHash);
 $('cont').onclick=()=>{if(!resume(stored()))$('err').textContent='That game could not be opened.'};
 $('new').onclick=home;$('pace').onclick=()=>{fast=!fast;$('pace').textContent='Pace: '+(fast?'fast':'normal')};
+$('ogoal').addEventListener('input',e=>$('goalt').textContent=goalOf(e.target.value));$('ogoal').addEventListener('change',e=>e.target.value=goalOf(e.target.value));
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset;
   if(v.a&&go){if(D.open)D.close();go({a:v.a,u:+v.u,d:+v.d})}
   else if(v.m){if(!D.open){const i=+v.m.slice(1);box(`<div class="cards one">${v.m[0]==='c'?cC(i,{btn:go&&isLocal(cur())&&canBuy()&&G.row.includes(i)?`<button data-a="buy" data-u="${i}" ${cur().souls<3?'disabled':''}>Buy for 3</button>`:''}):v.m[0]==='d'?cD(i):cR(i)}</div><div class="row"><button data-x>Close</button></div>`)}}
   else if('tab' in v){D.querySelectorAll('[data-tab]').forEach(e=>e.setAttribute('aria-selected',e===b));D.querySelectorAll('.pane').forEach(e=>e.hidden=e.id!==v.tab);D.scrollTop=0}
-  else if('rules' in v){if(!D.open){box($('rules').innerHTML);D.querySelector('#allcards').innerHTML=cardList();const o=$('game').hidden?{multi:$('omulti').checked,wild:$('owild').checked}:G.opt;D.querySelector('#rbuy').innerHTML=o.multi?'<b>Buy</b> as many cards from the board as you can pay for, 3 souls each.':'<b>Buy</b> one card from the board for 3 souls.';D.querySelector('#rwild').innerHTML=o.wild?'<b>Demons with numbers</b> wake on anyone’s roll.':'<b>Demons with numbers</b> wake only on their owner’s rolls.'}}else if('auto' in v&&net.pend){const p=G.players[net.wait];p.remote=false;p.ai=true;const l=net.lobby[net.wait];if(l){l.kind='c';l.rid=null}net.pend.done(net.pend.auto())}
+  else if('rules' in v){if(!D.open){box($('rules').innerHTML);D.querySelector('#allcards').innerHTML=cardList();const o=$('game').hidden?options():G.opt;D.querySelector('#rgoal').textContent=goalOf(o.goal);D.querySelector('#rmore').hidden=!o.more;D.querySelector('#rbuy').innerHTML=o.multi?'<b>Buy</b> as many cards from the board as you can pay for, 3 souls each.':'<b>Buy</b> one card from the board for 3 souls.';D.querySelector('#rwild').innerHTML=o.wild?'<b>Demons with numbers</b> wake on anyone’s roll.':'<b>Demons with numbers</b> wake only on their owner’s rolls.'}}else if('auto' in v&&net.pend){const p=G.players[net.wait];p.remote=false;p.ai=true;const l=net.lobby[net.wait];if(l){l.kind='c';l.rid=null}net.pend.done(net.pend.auto())}
   else if('x' in v)D.close()});
 demonPic(10,'bare');$('poster').innerHTML=`<svg viewBox="0 0 640 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A horned demon king looms over a small house while three dark figures wait outside"><defs>${DEFS}<radialGradient id="pg" cy=".45" r=".62"><stop offset="0" stop-color="#f0903a"/><stop offset=".45" stop-color="#a8381e"/><stop offset="1" stop-color="#2a0b14"/></radialGradient></defs><rect width="640" height="760" fill="url(#pg)"/>${rays('#2a0b1455',26,320,300,800)}<rect width="640" height="760" fill="url(#hh)" opacity=".28"/>
 <image href="${URLS['d10bare']}" x="-90" y="-18" width="820" height="600"/>
